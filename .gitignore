@@ -216,3 +216,34 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# OKX collector: local credentials and machine-specific configuration
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+credentials.json
+secrets.json
+
+# OKX collector: mutable market data and SQLite sidecars
+data/*
+!data/.gitkeep
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.parquet
+
+# OKX collector: runtime evidence and temporary outputs
+*.log.*
+*_backup_*.csv
+*_stale_*.csv
+*.tmp
+*.bak
+
+# Local generated system snapshot and its generic generator
+OKX_COLLECTOR.md
+l.py
