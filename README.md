@@ -4,17 +4,15 @@
 
 I built a single-instrument recorder for OKX BTC perpetual candles. It separates in-progress WebSocket updates from the closed minutes a researcher can safely replay.
 
-[**Open the source**](src/okx_collector/verify_db.py) · [Run locally](#check-the-code-locally)
+[**Check the sequence**](src/okx_collector/verify_db.py) · [Check freshness](src/okx_collector/freshness.py) · [Run locally](#check-the-code-locally)
 
-## The last bar can be right and stale
+## How can a fresh feed have a hole?
 
-A feed can reconnect with a fresh last price and still have lost the middle of a session. The local history needs an ordered timestamp check as well as a clock check.
+A recorder can stop after minute 03 and leave a continuous history behind. Another reconnects in time for 05 but never recovers 02. Looking only at the last record misses the second failure.
 
-![Updates → Confirmation → SQLite → Gap review. Sequence complete. Latest bar old. Report stale data.](docs/decision.svg)
+![The top series is continuous through 03 but ends early. The second reaches 05 with a gap at 02.](docs/decision.svg)
 
-**Public collector and operating recipes.** The examples below can be inspected independently of a live service.
-
-**Check the boundary.** Compare the end of a complete historical interval with the newest record. Passing the historical test says nothing about the age of that newest record.
+The two rows are examples of closed minutes. The [sequence check](src/okx_collector/verify_db.py) looks for a break inside the stored interval. The [freshness check](src/okx_collector/freshness.py) asks how far the last observation trails the clock.
 
 ## Two checks that answer different questions
 
