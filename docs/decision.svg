@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img"><title>BTC MINUTE COLLECTOR    /    Two clocks</title><rect width="760" height="350" rx="14" fill="#091725"/>
+<path d="M475 48 Q570 58 630 4 T765 8" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 53 Q570 63 630 9 T765 13" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 58 Q570 68 630 14 T765 18" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 63 Q570 73 630 19 T765 23" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 68 Q570 78 630 24 T765 28" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 73 Q570 83 630 29 T765 33" fill="none" stroke="#183444" stroke-width="1.4"/>
+<path d="M475 78 Q570 88 630 34 T765 38" fill="none" stroke="#183444" stroke-width="1.4"/>
+<text x="25" y="39" fill="#ffe6bf" text-anchor="start" font-family="Arial, sans-serif" font-size="22" font-weight="700">BTC MINUTE COLLECTOR    /    Two clocks</text>
+<line x1="25" y1="60" x2="735" y2="60" stroke="#39546a" stroke-width="2"/>
+<text x="267" y="112" fill="#aed0e3" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">00</text>
+<text x="353" y="112" fill="#aed0e3" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">01</text>
+<text x="439" y="112" fill="#aed0e3" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">02</text>
+<text x="525" y="112" fill="#aed0e3" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">03</text>
+<text x="611" y="112" fill="#aed0e3" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">04</text>
+<text x="697" y="112" fill="#aed0e3" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="600">05</text>
+<text x="25" y="167" fill="#f0f6fa" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Old last bar</text>
+<line x1="267" y1="158" x2="697" y2="158" stroke="#425b72" stroke-width="2" stroke-dasharray="7 6" />
+<circle cx="267" cy="158" r="11" fill="#68e0c8"/>
+<circle cx="353" cy="158" r="11" fill="#68e0c8"/>
+<circle cx="439" cy="158" r="11" fill="#68e0c8"/>
+<circle cx="525" cy="158" r="11" fill="#68e0c8"/>
+<text x="25" y="245" fill="#f0f6fa" text-anchor="start" font-family="Arial, sans-serif" font-size="25" font-weight="700">Internal gap</text>
+<line x1="267" y1="236" x2="697" y2="236" stroke="#425b72" stroke-width="2" stroke-dasharray="7 6" />
+<circle cx="267" cy="236" r="11" fill="#68e0c8"/>
+<circle cx="353" cy="236" r="11" fill="#68e0c8"/>
+<text x="439" y="245" fill="#ffac61" text-anchor="middle" font-family="Arial, sans-serif" font-size="32" font-weight="600">×</text>
+<circle cx="525" cy="236" r="11" fill="#68e0c8"/>
+<circle cx="611" cy="236" r="11" fill="#68e0c8"/>
+<circle cx="697" cy="236" r="11" fill="#68e0c8"/>
+<line x1="697" y1="124" x2="697" y2="277" stroke="#ffe6bf" stroke-width="2" stroke-dasharray="7 6" />
+<text x="734" y="301" fill="#ffe6bf" text-anchor="end" font-family="Arial, sans-serif" font-size="25" font-weight="500">Latest expected minute</text>
+<text x="25" y="334" fill="#aed0e3" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="500">Illustrative sequence of six closed minutes</text>
+</svg>

@@ -1,8 +1,18 @@
-![Quant-Grade · BTC Minute Collector · Live update → Final candle → Check coverage](docs/quant-grade.svg)
+# BTC Minute Collector
 
-# Quant-Grade · BTC Minute Collector
+[Quant-Grade](https://github.com/Quant-Grade)  /  [Field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)  /  Live data infrastructure
 
-A candle can change dozens of times before the minute closes. This Python collector keeps developing BTC swap candles separate from confirmed history and uses the OKX REST API to investigate gaps.
+I built a single-instrument recorder for OKX BTC perpetual candles. It separates in-progress WebSocket updates from the closed minutes a researcher can safely replay.
+
+[**Check the sequence**](src/okx_collector/verify_db.py) · [Check freshness](src/okx_collector/freshness.py) · [Run locally](#check-the-code-locally)
+
+## How can a fresh feed have a hole?
+
+A recorder can stop after minute 03 and leave a continuous history behind. Another reconnects in time for 05 but never recovers 02. Looking only at the last record misses the second failure.
+
+![The top series is continuous through 03 but ends early. The second reaches 05 with a gap at 02.](docs/decision.svg)
+
+The two rows are examples of closed minutes. The [sequence check](src/okx_collector/verify_db.py) looks for a break inside the stored interval. The [freshness check](src/okx_collector/freshness.py) asks how far the last observation trails the clock.
 
 ## Two checks that answer different questions
 
@@ -12,6 +22,8 @@ A candle can change dozens of times before the minute closes. This Python collec
 | [Freshness](src/okx_collector/freshness.py) | How old the newest observation is right now. |
 
 Unplug the feed and the last completed day can still pass every integrity check. That is why a stale feed gets its own status. [The freshness recipe](RECIPES/RECIPE-001-freshness-truth.md) walks through the distinction.
+
+![Quant-Grade · BTC Minute Collector · Live update → Final candle → Check coverage](docs/quant-grade.svg)
 
 ## Follow the data
 
@@ -37,4 +49,6 @@ The checkout contains software and operating notes. Databases, temporary journal
 
 ---
 
-[RaveBear · Quant-Grade](https://github.com/Quant-Grade) · [Illustrated field guide](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md)
+CandleForge widens the coverage question to multiple venues. The two projects have separate stores.
+
+**Continue to [CandleForge](https://github.com/Quant-Grade/QG-CandleForge-)** · [All studies](https://github.com/Quant-Grade/Quant-Grade/blob/main/projects/README.md) · [RaveBear](https://github.com/Quant-Grade)
